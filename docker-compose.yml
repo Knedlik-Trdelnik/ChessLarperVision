@@ -1,0 +1,20 @@
+name: chessvision
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      THREADS: ${THREADS:-1}
+      HASH_MB: ${HASH_MB:-64}
+      DEPTHS: ${DEPTHS:-12,16,20}
+      CONTACT: ${CONTACT:-}
+    volumes:
+      - chessdata:/data
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [backend]
+    ports:
+      - "127.0.0.1:${PORT:-8080}:80"
+volumes:
+  chessdata: {}
