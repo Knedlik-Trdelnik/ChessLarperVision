@@ -114,6 +114,7 @@ function Levy({ shot, flip, boardRef, angry }) {
     const x = box.left + (box.width * ((flip ? 7 - file : file) + 0.5)) / 8;
     const y = box.top + (box.height * ((flip ? 7 - rank : rank) + 0.5)) / 8;
     draw({
+      shot,
       x,
       y,
       head,
@@ -134,7 +135,7 @@ function Levy({ shot, flip, boardRef, angry }) {
         src={angry ? "/levy.png" : "/levy-calm.png"}
         alt={angry ? "Сердитый Леви" : "Спокойный Леви"}
       />
-      {rays &&
+      {shot && rays?.shot === shot &&
         createPortal(
           <svg key={shot.id} className="lasers" aria-hidden="true">
             {(angry ? [141 / 360, 221 / 360] : [64 / 158, 95 / 158]).map(
